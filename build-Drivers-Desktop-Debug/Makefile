@@ -53,10 +53,14 @@ OBJECTS_DIR   = ./
 ####### Files
 
 SOURCES       = ../Drivers/main.cpp \
-		../Drivers/drivers.cpp moc_drivers.cpp
+		../Drivers/drivers.cpp \
+		../Drivers/manageProfile.cpp moc_drivers.cpp \
+		moc_manageProfile.cpp
 OBJECTS       = main.o \
 		drivers.o \
-		moc_drivers.o
+		manageProfile.o \
+		moc_drivers.o \
+		moc_manageProfile.o
 DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/common/unix.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/common/linux.conf \
@@ -119,6 +123,7 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qmake.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf \
+		../Drivers/.qmake.stash \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf \
@@ -138,8 +143,10 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exceptions.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/yacc.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/lex.prf \
-		../Drivers/Drivers.pro ../Drivers/drivers.h ../Drivers/main.cpp \
-		../Drivers/drivers.cpp
+		../Drivers/Drivers.pro ../Drivers/drivers.h \
+		../Drivers/manageProfile.h ../Drivers/main.cpp \
+		../Drivers/drivers.cpp \
+		../Drivers/manageProfile.cpp
 QMAKE_TARGET  = Drivers
 DESTDIR       = 
 TARGET        = Drivers
@@ -148,7 +155,7 @@ TARGET        = Drivers
 first: all
 ####### Build rules
 
-Drivers: ui_drivers.h $(OBJECTS)  
+Drivers: ui_drivers.h ui_manageProfile.h $(OBJECTS)  
 	$(LINK) $(LFLAGS) -o $(TARGET) $(OBJECTS) $(OBJCOMP) $(LIBS)
 
 Makefile: ../Drivers/Drivers.pro /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qmake.conf /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
@@ -213,6 +220,7 @@ Makefile: ../Drivers/Drivers.pro /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qmake.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf \
@@ -296,6 +304,7 @@ Makefile: ../Drivers/Drivers.pro /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qmake.conf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf:
+.qmake.stash:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf:
@@ -331,9 +340,9 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../Drivers/drivers.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../Drivers/main.cpp ../Drivers/drivers.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../Drivers/drivers.ui $(DISTDIR)/
+	$(COPY_FILE) --parents ../Drivers/drivers.h ../Drivers/manageProfile.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../Drivers/main.cpp ../Drivers/drivers.cpp ../Drivers/manageProfile.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../Drivers/drivers.ui ../Drivers/manageProfile.ui $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -365,13 +374,19 @@ compiler_moc_predefs_clean:
 moc_predefs.h: /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 	g++ -pipe -g -std=gnu++11 -Wall -W -dM -E -o moc_predefs.h /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 
-compiler_moc_header_make_all: moc_drivers.cpp
+compiler_moc_header_make_all: moc_drivers.cpp moc_manageProfile.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_drivers.cpp
+	-$(DEL_FILE) moc_drivers.cpp moc_manageProfile.cpp
 moc_drivers.cpp: ../Drivers/drivers.h \
+		../Drivers/manageProfile.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/ntu-user/SDI-coursework/build-Drivers-Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/ntu-user/SDI-coursework/Drivers -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/9 -I/usr/include/x86_64-linux-gnu/c++/9 -I/usr/include/c++/9/backward -I/usr/lib/gcc/x86_64-linux-gnu/9/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../Drivers/drivers.h -o moc_drivers.cpp
+
+moc_manageProfile.cpp: ../Drivers/manageProfile.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/ntu-user/SDI-coursework/build-Drivers-Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/ntu-user/SDI-coursework/Drivers -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/9 -I/usr/include/x86_64-linux-gnu/c++/9 -I/usr/include/c++/9/backward -I/usr/lib/gcc/x86_64-linux-gnu/9/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../Drivers/manageProfile.h -o moc_manageProfile.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -380,17 +395,22 @@ compiler_moc_source_clean:
 	-$(DEL_FILE) drivers.moc
 drivers.moc: ../Drivers/drivers.cpp \
 		../Drivers/drivers.h \
+		../Drivers/manageProfile.h \
 		ui_drivers.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/ntu-user/SDI-coursework/build-Drivers-Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/ntu-user/SDI-coursework/Drivers -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/9 -I/usr/include/x86_64-linux-gnu/c++/9 -I/usr/include/c++/9/backward -I/usr/lib/gcc/x86_64-linux-gnu/9/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../Drivers/drivers.cpp -o drivers.moc
 
-compiler_uic_make_all: ui_drivers.h
+compiler_uic_make_all: ui_drivers.h ui_manageProfile.h
 compiler_uic_clean:
-	-$(DEL_FILE) ui_drivers.h
+	-$(DEL_FILE) ui_drivers.h ui_manageProfile.h
 ui_drivers.h: ../Drivers/drivers.ui \
 		/usr/lib/qt5/bin/uic
 	/usr/lib/qt5/bin/uic ../Drivers/drivers.ui -o ui_drivers.h
+
+ui_manageProfile.h: ../Drivers/manageProfile.ui \
+		/usr/lib/qt5/bin/uic
+	/usr/lib/qt5/bin/uic ../Drivers/manageProfile.ui -o ui_manageProfile.h
 
 compiler_yacc_decl_make_all:
 compiler_yacc_decl_clean:
@@ -402,15 +422,23 @@ compiler_clean: compiler_moc_predefs_clean compiler_moc_header_clean compiler_mo
 
 ####### Compile
 
-main.o: ../Drivers/main.cpp ../Drivers/drivers.h
+main.o: ../Drivers/main.cpp ../Drivers/drivers.h \
+		../Drivers/manageProfile.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../Drivers/main.cpp
 
 drivers.o: ../Drivers/drivers.cpp ../Drivers/drivers.h \
+		../Drivers/manageProfile.h \
 		ui_drivers.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o drivers.o ../Drivers/drivers.cpp
 
+manageProfile.o: ../Drivers/manageProfile.cpp ../Drivers/manageProfile.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o manageProfile.o ../Drivers/manageProfile.cpp
+
 moc_drivers.o: moc_drivers.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_drivers.o moc_drivers.cpp
+
+moc_manageProfile.o: moc_manageProfile.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_manageProfile.o moc_manageProfile.cpp
 
 ####### Install
 

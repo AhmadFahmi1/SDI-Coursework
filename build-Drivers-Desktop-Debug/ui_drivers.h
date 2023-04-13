@@ -50,7 +50,7 @@ public:
     {
         if (drivers->objectName().isEmpty())
             drivers->setObjectName(QString::fromUtf8("drivers"));
-        drivers->resize(800, 600);
+        drivers->resize(818, 589);
         centralwidget = new QWidget(drivers);
         centralwidget->setObjectName(QString::fromUtf8("centralwidget"));
         manageProfile = new QPushButton(centralwidget);
@@ -107,7 +107,7 @@ public:
         drivers->setCentralWidget(centralwidget);
         menubar = new QMenuBar(drivers);
         menubar->setObjectName(QString::fromUtf8("menubar"));
-        menubar->setGeometry(QRect(0, 0, 800, 22));
+        menubar->setGeometry(QRect(0, 0, 818, 22));
         drivers->setMenuBar(menubar);
         statusbar = new QStatusBar(drivers);
         statusbar->setObjectName(QString::fromUtf8("statusbar"));
