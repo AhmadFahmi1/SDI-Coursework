@@ -7,8 +7,12 @@
 #include "AddCargoDialog.h"
 #include <QCloseEvent>
 #include <QApplication>
+#include "EditProfileDialog.h"
 #include "ui_indexmenu.h"
+#include "CreateOrderDialog.h"
 
+
+#include <QDateTime>
 
 
 CargoOwnerForm::CargoOwnerForm(int cargoOwnerId, QWidget *parent) :
@@ -34,12 +38,47 @@ CargoOwnerForm::CargoOwnerForm(int cargoOwnerId, QWidget *parent) :
     connect(ui->addCargoButton, &QPushButton::clicked, this, &CargoOwnerForm::on_addCargoButton_clicked);
     connect(ui->createOrderButton, &QPushButton::clicked, this, &CargoOwnerForm::on_createOrderButton_clicked);
     connect(ui->payInvoiceButton, &QPushButton::clicked, this, &CargoOwnerForm::on_payInvoiceButton_clicked);
+    connect(ui->editProfileButton, &QPushButton::clicked, this, &CargoOwnerForm::on_editProfileButton_clicked);
 }
 
 CargoOwnerForm::~CargoOwnerForm()
 {
     delete ui;
 }
+
+
+
+
+void CargoOwnerForm::on_editProfileButton_clicked()
+{
+    EditProfileDialog *editProfileDialog = new EditProfileDialog(cargoOwnerId, this);
+
+    connect(editProfileDialog, &QDialog::finished, this, [this, editProfileDialog](int result) {
+        QMessageBox msgBox(this);
+        msgBox.setStandardButtons(QMessageBox::Ok);
+
+        if (result == QDialog::Accepted) {
+            // Show a message box if the details have been changed
+            msgBox.setWindowTitle("Success");
+            msgBox.setText("The details have been changed.");
+        } else if (result == QDialog::Rejected) {
+            // Handle the case when the user cancels the dialog
+            msgBox.setWindowTitle("Canceled");
+            msgBox.setText("No changes have been made to your profile.");
+        } else {
+            // Handle any other unexpected result (e.g., error)
+            msgBox.setWindowTitle("Error");
+            msgBox.setText("An unexpected error occurred while editing your profile.");
+        }
+
+        msgBox.exec(); // This will block until the user clicks "OK"
+        editProfileDialog->deleteLater(); // Schedule the dialog for deletion
+    });
+
+    editProfileDialog->exec();
+}
+
+
 
 
 void CargoOwnerForm::on_addCargoButton_clicked()
@@ -73,7 +112,54 @@ void CargoOwnerForm::on_addCargoButton_clicked()
 
 void CargoOwnerForm::on_createOrderButton_clicked()
 {
-    // Implement the functionality for creating an order
+    CreateOrderDialog createOrderDialog(this);
+    if (createOrderDialog.exec() == QDialog::Accepted) {
+        QString source = createOrderDialog.getSource();
+        QString destination = createOrderDialog.getDestination();
+        QString lorryType = createOrderDialog.getLorryType();
+
+        // Select the cargo to be shipped (you can modify this query to select the appropriate cargo)
+        QSqlQuery cargoQuery;
+        cargoQuery.prepare("SELECT id FROM cargo WHERE cargo_owner_id = :cargo_owner_id LIMIT 1");
+        cargoQuery.bindValue(":cargo_owner_id", cargoOwnerId);
+
+        int cargoId = -1;
+        if (cargoQuery.exec()) {
+            if (cargoQuery.next()) {
+                cargoId = cargoQuery.value(0).toInt();
+            }
+        } else {
+            QMessageBox::critical(this, "Error", "Failed to fetch cargo: " + cargoQuery.lastError().text());
+            return;
+        }
+
+        if (cargoId == -1) {
+            QMessageBox::critical(this, "Error", "No available cargo found for the selected cargo owner.");
+            return;
+        }
+
+        // Calculate the shipping rate (replace this with your actual shipping rate calculation)
+        double shippingRate = 100.0;
+
+        // Insert the new order
+        QSqlQuery insertQuery;
+        insertQuery.prepare("INSERT INTO orders (cargo_owner_id, cargo_id, source, destination, lorry_type, status, shipping_rate, created_at, updated_at) VALUES (:cargo_owner_id, :cargo_id, :source, :destination, :lorry_type, :status, :shipping_rate, :created_at, :updated_at)");
+        insertQuery.bindValue(":cargo_owner_id", cargoOwnerId);
+        insertQuery.bindValue(":cargo_id", cargoId);
+        insertQuery.bindValue(":source", source);
+        insertQuery.bindValue(":destination", destination);
+        insertQuery.bindValue(":lorry_type", lorryType);
+        insertQuery.bindValue(":status", "Pending");
+        insertQuery.bindValue(":shipping_rate", shippingRate);
+        insertQuery.bindValue(":created_at", QDateTime::currentDateTime());
+        insertQuery.bindValue(":updated_at", QDateTime::currentDateTime());
+
+        if (!insertQuery.exec()) {
+            QMessageBox::critical(this, "Error", "Failed to create order: " + insertQuery.lastError().text());
+        } else {
+            populateOrderTable();
+        }
+    }
 }
 
 void CargoOwnerForm::on_payInvoiceButton_clicked()

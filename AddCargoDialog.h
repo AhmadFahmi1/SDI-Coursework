@@ -1,6 +1,3 @@
-#ifndef ADDCARGODIALOG_H
-#define ADDCARGODIALOG_H
-
 #include <QDialog>
 
 namespace Ui {
@@ -19,8 +16,9 @@ public:
     double getWeight() const;
     QString getConditions() const;
 
+private slots:
+    void on_submitButton_clicked();
+
 private:
     Ui::AddCargoDialog *ui;
 };
-
-#endif // ADDCARGODIALOG_H

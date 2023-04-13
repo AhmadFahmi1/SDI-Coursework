@@ -7,6 +7,7 @@
 #include <QtSql/QSqlError>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <iostream>
 #include <QRegExpValidator>
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QNetworkReply>
@@ -16,6 +17,11 @@
 #include <crypto++/hex.h>
 #include <crypto++/filters.h>
 #include "CargoOwnerForm.h"
+#include <QCoreApplication>
+#include <QSqlDatabase>
+#include <QSqlError>
+#include <QDir>
+#include <QCoreApplication>
 
 
 
@@ -24,8 +30,26 @@ indexmenu::indexmenu(QWidget *parent)
     , ui(new Ui::indexmenu)
 {
     ui->setupUi(this);
+//    QString appDir = QCoreApplication::applicationDirPath();
+//    QString dbPath = appDir + "/indexmenu/signup-db";
+
+
+//    QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE");
+//    db.setDatabaseName(":/signup-db");
+
+//    QString appDir = QCoreApplication::applicationDirPath();
+//    QString writableDbPath = appDir + "/signup-db";
+
+//    // Copy the database file from the resource to a writable location
+//    QFile::copy(":../signup-db", writableDbPath);
+
+//    // Make sure the file is writable
+//    QFile::setPermissions(writableDbPath, QFile::ReadOwner | QFile::WriteOwner);
+
+    // Set the database name and open the connection
     QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE");
-    db.setDatabaseName("/home/ntu-user/build-signuppage-Desktop-Debug/signup-db");
+    db.setDatabaseName("../indexmenu/signup-db");
+
 
     if (!db.open()) {
         QMessageBox::critical(this, "Error", "Failed to open database");

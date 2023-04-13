@@ -17,21 +17,28 @@ DEFINES += QT_DEPRECATED_WARNINGS
 LIBS += -lcrypto++
 INCLUDEPATH += /path/to/crypto++
 
+#RESOURCES += resources.qrc
 
 SOURCES += \
     AddCargoDialog.cpp \
     CargoOwnerForm.cpp \
+    CreateOrderDialog.cpp \
+    EditProfileDialog.cpp \
     main.cpp \
     indexmenu.cpp
 
 HEADERS += \
     AddCargoDialog.h \
     CargoOwnerForm.h \
+    CreateOrderDialog.h \
+    EditProfileDialog.h \
     indexmenu.h
 
 FORMS += \
     AddCargoDialog.ui \
     CargoOwnerForm.ui \
+    CreateOrderDialog.ui \
+    EditProfileDialog.ui \
     indexmenu.ui
 
 # Default rules for deployment.

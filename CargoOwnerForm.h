@@ -21,12 +21,14 @@ private slots:
     void on_addCargoButton_clicked();
     void on_createOrderButton_clicked();
     void on_payInvoiceButton_clicked();
+    void on_editProfileButton_clicked();
 
 private:
     Ui::CargoOwnerForm *ui;
     void populateCargoTable();
     void populateOrderTable();
     void populateInvoiceTable();
+
     int cargoOwnerId;
 };
 

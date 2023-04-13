@@ -27,3 +27,8 @@ QString AddCargoDialog::getConditions() const
 {
     return ui->conditionsLineEdit->text();
 }
+
+void AddCargoDialog::on_submitButton_clicked()
+{
+    accept();
+}
