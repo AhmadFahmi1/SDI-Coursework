@@ -2,6 +2,7 @@
 #define MANAGEPROFILE_H
 
 #include <QAbstractItemModel>
+#include<QWidget>
 
 class manageProfile : public QAbstractItemModel
 {

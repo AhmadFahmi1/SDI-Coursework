@@ -2,6 +2,8 @@
 #define DRIVERS_H
 
 #include <QMainWindow>
+#include "manageProfile.h"
+#include<QWidget>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class drivers; }
@@ -15,7 +17,12 @@ public:
     drivers(QWidget *parent = nullptr);
     ~drivers();
 
+private slots:
+    void on_manageProfile_clicked();
+
 private:
     Ui::drivers *ui;
+
+    manageProfile *new_user;
 };
 #endif // DRIVERS_H
