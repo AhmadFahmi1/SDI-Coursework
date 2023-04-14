@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include "manageProfile.h"
 #include<QWidget>
+#include "ui_drivers.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class drivers; }
@@ -14,7 +15,7 @@ class drivers : public QMainWindow
     Q_OBJECT
 
 public:
-    drivers(QWidget *parent = nullptr);
+    explicit drivers(int driverID,QWidget *parent = nullptr);
     ~drivers();
 
 private slots:
@@ -22,6 +23,8 @@ private slots:
 
     void on_ordersBtn_clicked();
     
+    void on_pushButton_clicked();
+
 private:
     Ui::drivers *ui;
 
