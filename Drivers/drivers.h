@@ -20,6 +20,8 @@ public:
 private slots:
     void on_manageProfile_clicked();
 
+    void on_ordersBtn_clicked();
+    
 private:
     Ui::drivers *ui;
 
