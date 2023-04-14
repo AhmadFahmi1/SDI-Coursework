@@ -24,6 +24,7 @@ SOURCES += \
     CargoOwnerForm.cpp \
     CreateOrderDialog.cpp \
     EditProfileDialog.cpp \
+    drivers.cpp \
     main.cpp \
     indexmenu.cpp
 
@@ -32,6 +33,7 @@ HEADERS += \
     CargoOwnerForm.h \
     CreateOrderDialog.h \
     EditProfileDialog.h \
+    drivers.h \
     indexmenu.h
 
 FORMS += \
@@ -39,6 +41,7 @@ FORMS += \
     CargoOwnerForm.ui \
     CreateOrderDialog.ui \
     EditProfileDialog.ui \
+    drivers.ui \
     indexmenu.ui
 
 # Default rules for deployment.
