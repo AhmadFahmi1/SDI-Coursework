@@ -22,6 +22,7 @@ INCLUDEPATH += /path/to/crypto++
 SOURCES += \
     AddCargoDialog.cpp \
     CargoOwnerForm.cpp \
+    CommentDialog.cpp \
     CreateOrderDialog.cpp \
     EditProfileDialog.cpp \
     main.cpp \
@@ -30,6 +31,7 @@ SOURCES += \
 HEADERS += \
     AddCargoDialog.h \
     CargoOwnerForm.h \
+    CommentDialog.h \
     CreateOrderDialog.h \
     EditProfileDialog.h \
     indexmenu.h
@@ -37,6 +39,7 @@ HEADERS += \
 FORMS += \
     AddCargoDialog.ui \
     CargoOwnerForm.ui \
+    CommentDialog.ui \
     CreateOrderDialog.ui \
     EditProfileDialog.ui \
     indexmenu.ui

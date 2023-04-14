@@ -7,7 +7,8 @@ const app = express();
 const port = 3000;
 
 // Connect to the SQLite database
-const db = new sqlite3.Database('/home/ntu-user/build-signuppage-Desktop-Debug/signup-db', (err) => {
+const db = new sqlite3.Database('./../signup-db', (err) => {
+
   if (err) {
     return console.error(err.message);
   }

@@ -6,14 +6,26 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>494</width>
-    <height>373</height>
+    <width>582</width>
+    <height>367</height>
    </rect>
+  </property>
+  <property name="sizePolicy">
+   <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+    <horstretch>0</horstretch>
+    <verstretch>0</verstretch>
+   </sizepolicy>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>600</width>
+    <height>16777215</height>
+   </size>
   </property>
   <widget class="QLabel" name="label">
    <property name="geometry">
     <rect>
-     <x>190</x>
+     <x>240</x>
      <y>10</y>
      <width>90</width>
      <height>17</height>
@@ -23,55 +35,77 @@
     <string>Cargo Owner</string>
    </property>
   </widget>
-  <widget class="QTableView" name="cargoTableView">
+  <widget class="QTableView" name="orderTableView">
    <property name="geometry">
     <rect>
-     <x>120</x>
+     <x>290</x>
      <y>40</y>
-     <width>256</width>
-     <height>192</height>
+     <width>281</width>
+     <height>261</height>
     </rect>
    </property>
   </widget>
-  <widget class="QWidget" name="">
+  <widget class="QTableView" name="cargoTableView">
    <property name="geometry">
     <rect>
-     <x>71</x>
-     <y>271</y>
-     <width>370</width>
-     <height>27</height>
+     <x>10</x>
+     <y>40</y>
+     <width>261</width>
+     <height>261</height>
     </rect>
    </property>
-   <layout class="QHBoxLayout" name="horizontalLayout">
-    <item>
-     <widget class="QPushButton" name="addCargoButton">
-      <property name="text">
-       <string>Add Cargo</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="createOrderButton">
-      <property name="text">
-       <string>Create Order</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="payInvoiceButton">
-      <property name="text">
-       <string>Pay Invoice</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="editProfileButton">
-      <property name="text">
-       <string>Edit Profile</string>
-      </property>
-     </widget>
-    </item>
-   </layout>
+  </widget>
+  <widget class="QPushButton" name="editProfileButton">
+   <property name="geometry">
+    <rect>
+     <x>420</x>
+     <y>320</y>
+     <width>141</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Edit Profile</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="CommentButton">
+   <property name="geometry">
+    <rect>
+     <x>290</x>
+     <y>320</y>
+     <width>116</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Comment</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="createOrderButton">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>320</y>
+     <width>131</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Create Order</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="addCargoButton">
+   <property name="geometry">
+    <rect>
+     <x>150</x>
+     <y>320</y>
+     <width>131</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Add Cargo</string>
+   </property>
   </widget>
  </widget>
  <resources/>

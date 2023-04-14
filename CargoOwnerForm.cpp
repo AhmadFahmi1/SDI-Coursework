@@ -5,13 +5,16 @@
 #include <QMessageBox>
 #include "CargoOwnerForm.h"
 #include "AddCargoDialog.h"
+#include <QSqlQueryModel>
+#include <QStandardItemModel>
+#include <QStandardItem>
 #include <QCloseEvent>
 #include <QApplication>
+#include <QLabel>
 #include "EditProfileDialog.h"
 #include "ui_indexmenu.h"
 #include "CreateOrderDialog.h"
-
-
+#include "CommentDialog.h"
 #include <QDateTime>
 
 
@@ -36,9 +39,13 @@ CargoOwnerForm::CargoOwnerForm(int cargoOwnerId, QWidget *parent) :
 
     // Connect buttons to their respective slots
     connect(ui->addCargoButton, &QPushButton::clicked, this, &CargoOwnerForm::on_addCargoButton_clicked);
+    connect(ui->CommentButton, &QPushButton::clicked, this, &CargoOwnerForm::on_commentButton_clicked);
+
     connect(ui->createOrderButton, &QPushButton::clicked, this, &CargoOwnerForm::on_createOrderButton_clicked);
-    connect(ui->payInvoiceButton, &QPushButton::clicked, this, &CargoOwnerForm::on_payInvoiceButton_clicked);
+//    connect(ui->payInvoiceButton, &QPushButton::clicked, this, &CargoOwnerForm::on_payInvoiceButton_clicked);
     connect(ui->editProfileButton, &QPushButton::clicked, this, &CargoOwnerForm::on_editProfileButton_clicked);
+    populateCargoTable();
+    populateOrderTable();
 }
 
 CargoOwnerForm::~CargoOwnerForm()
@@ -108,6 +115,24 @@ void CargoOwnerForm::on_addCargoButton_clicked()
     }
 }
 
+void CargoOwnerForm::on_commentButton_clicked()
+{
+    CommentDialog commentDialog(this);
+    if (commentDialog.exec() == QDialog::Accepted) {
+        QString comment = commentDialog.getComment();
+
+        QSqlQuery updateQuery;
+        updateQuery.prepare("UPDATE users SET Comments = :comment WHERE id = :cargo_owner_id");
+        updateQuery.bindValue(":comment", comment);
+        updateQuery.bindValue(":cargo_owner_id", cargoOwnerId);
+        if (!updateQuery.exec()) {
+            QMessageBox::critical(this, "Error", "Failed to submit comment: " + updateQuery.lastError().text());
+        } else {
+            QMessageBox::information(this, "Success", "Comment submitted successfully.");
+        }
+    }
+}
+
 
 
 void CargoOwnerForm::on_createOrderButton_clicked()
@@ -117,6 +142,7 @@ void CargoOwnerForm::on_createOrderButton_clicked()
         QString source = createOrderDialog.getSource();
         QString destination = createOrderDialog.getDestination();
         QString lorryType = createOrderDialog.getLorryType();
+        double shippingRate = createOrderDialog.getShippingRate();
 
         // Select the cargo to be shipped (you can modify this query to select the appropriate cargo)
         QSqlQuery cargoQuery;
@@ -137,9 +163,6 @@ void CargoOwnerForm::on_createOrderButton_clicked()
             QMessageBox::critical(this, "Error", "No available cargo found for the selected cargo owner.");
             return;
         }
-
-        // Calculate the shipping rate (replace this with your actual shipping rate calculation)
-        double shippingRate = 100.0;
 
         // Insert the new order
         QSqlQuery insertQuery;
@@ -162,24 +185,21 @@ void CargoOwnerForm::on_createOrderButton_clicked()
     }
 }
 
-void CargoOwnerForm::on_payInvoiceButton_clicked()
-{
-    // Implement the functionality for paying an invoice
-}
-// Other functions to populate and handle the table views can be added here
-// For example:
 void CargoOwnerForm::populateCargoTable()
 {
-    // Retrieve the cargo data from the database and populate the table view
+    QSqlQueryModel *cargoModel = new QSqlQueryModel(this);
+    cargoModel->setQuery("SELECT id, dimensions, weight, conditions FROM cargo WHERE cargo_owner_id = " + QString::number(cargoOwnerId));
+
+    ui->cargoTableView->setModel(cargoModel);
 }
 
 void CargoOwnerForm::populateOrderTable()
 {
-    // Retrieve the order data from the database and populate the table view
+    QSqlQueryModel *orderModel = new QSqlQueryModel(this);
+    orderModel->setQuery("SELECT id, status FROM orders WHERE cargo_owner_id = " + QString::number(cargoOwnerId));
+
+    ui->orderTableView->setModel(orderModel);
 }
 
-void CargoOwnerForm::populateInvoiceTable()
-{
-    // Retrieve the invoice data from the database and populate the table view
-}
+
 

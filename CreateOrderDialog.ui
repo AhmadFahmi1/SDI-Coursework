@@ -13,12 +13,12 @@
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
-  <widget class="QWidget" name="">
+  <widget class="QWidget" name="layoutWidget">
    <property name="geometry">
     <rect>
      <x>90</x>
      <y>70</y>
-     <width>232</width>
+     <width>260</width>
      <height>126</height>
     </rect>
    </property>
@@ -33,7 +33,18 @@
        </widget>
       </item>
       <item>
-       <widget class="QLineEdit" name="sourceLineEdit"/>
+       <widget class="QComboBox" name="sourcecomboBox">
+        <item>
+         <property name="text">
+          <string>Nottingham</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>London</string>
+         </property>
+        </item>
+       </widget>
       </item>
      </layout>
     </item>
@@ -47,7 +58,18 @@
        </widget>
       </item>
       <item>
-       <widget class="QLineEdit" name="destinationLineEdit"/>
+       <widget class="QComboBox" name="destinationcomboBox">
+        <item>
+         <property name="text">
+          <string>Nottingham</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>London</string>
+         </property>
+        </item>
+       </widget>
       </item>
      </layout>
     </item>
@@ -100,6 +122,39 @@
      <widget class="QPushButton" name="submitButton">
       <property name="text">
        <string>Submit</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QWidget" name="">
+   <property name="geometry">
+    <rect>
+     <x>100</x>
+     <y>220</y>
+     <width>188</width>
+     <height>19</height>
+    </rect>
+   </property>
+   <layout class="QHBoxLayout" name="horizontalLayout_4">
+    <item>
+     <widget class="QLabel" name="label_4">
+      <property name="text">
+       <string>Shipping rate :</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="shippingRateLabel">
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="label_5">
+      <property name="text">
+       <string>$</string>
       </property>
      </widget>
     </item>

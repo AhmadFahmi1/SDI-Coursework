@@ -15,9 +15,11 @@ public:
     QString getSource() const;
     QString getDestination() const;
     QString getLorryType() const;
+    double getShippingRate() const;
 
 private slots:
     void on_submitButton_clicked();
+    void updateShippingRate();
 
 private:
     Ui::CreateOrderDialog *ui;

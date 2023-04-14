@@ -5,6 +5,9 @@
 #include <QMessageBox>
 #include <QSqlError>
 #include <QWidget>
+#include <QSqlQueryModel>
+#include <QStandardItemModel>
+#include <QStandardItem>
 #include <QMainWindow>
 #include "ui_CargoOwnerForm.h"
 
@@ -20,14 +23,18 @@ public:
 private slots:
     void on_addCargoButton_clicked();
     void on_createOrderButton_clicked();
-    void on_payInvoiceButton_clicked();
+//    void on_payInvoiceButton_clicked();
     void on_editProfileButton_clicked();
+    void on_commentButton_clicked();
+//    void on_commentButton_clicked();
+
 
 private:
     Ui::CargoOwnerForm *ui;
+    QStandardItemModel combinedModel;
     void populateCargoTable();
     void populateOrderTable();
-    void populateInvoiceTable();
+//    void populateInvoiceTable();
 
     int cargoOwnerId;
 };

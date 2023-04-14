@@ -30,21 +30,6 @@ indexmenu::indexmenu(QWidget *parent)
     , ui(new Ui::indexmenu)
 {
     ui->setupUi(this);
-//    QString appDir = QCoreApplication::applicationDirPath();
-//    QString dbPath = appDir + "/indexmenu/signup-db";
-
-
-//    QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE");
-//    db.setDatabaseName(":/signup-db");
-
-//    QString appDir = QCoreApplication::applicationDirPath();
-//    QString writableDbPath = appDir + "/signup-db";
-
-//    // Copy the database file from the resource to a writable location
-//    QFile::copy(":../signup-db", writableDbPath);
-
-//    // Make sure the file is writable
-//    QFile::setPermissions(writableDbPath, QFile::ReadOwner | QFile::WriteOwner);
 
     // Set the database name and open the connection
     QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE");
@@ -69,16 +54,9 @@ indexmenu::indexmenu(QWidget *parent)
                "customer_details TEXT,"
                "home_address TEXT,"
                "business_address TEXT,"
-               "mobile_number TEXT,"
-               "ni_number TEXT,"
-               "driving_license_id TEXT,"
+               "mobile_number INTEGER,"
                "photograph BLOB,"
-               "lorry_type TEXT,"
-               "lorry_reg_number TEXT,"
-               "lorry_dimension TEXT,"
-               "lorry_weight TEXT,"
-               "driver_cpc_number TEXT,"
-               "company_details TEXT"
+               "Comments TEXT"
                ")");
 
 
@@ -216,12 +194,10 @@ void indexmenu::on_signUpButton_clicked()
     QSqlQuery insertQuery;
     insertQuery.prepare("INSERT INTO users (user_type, username, email, password, token, verified, "
                         "customer_details, home_address, business_address, mobile_number, "
-                        "ni_number, driving_license_id, photograph, lorry_type, lorry_reg_number, "
-                        "lorry_dimension, lorry_weight, driver_cpc_number, company_details) "
+                        "photograph, Comments) "
                         "VALUES (:userType, :username, :email, :password, :token, :verified, "
                         ":customer_details, :home_address, :business_address, :mobile_number, "
-                        ":ni_number, :driving_license_id, :photograph, :lorry_type, :lorry_reg_number, "
-                        ":lorry_dimension, :lorry_weight, :driver_cpc_number, :company_details)");
+                        ":photograph, :Comments)");
 
     insertQuery.bindValue(":username", username);
     insertQuery.bindValue(":email", email);
@@ -231,7 +207,6 @@ void indexmenu::on_signUpButton_clicked()
     insertQuery.bindValue(":token", token);
     insertQuery.bindValue(":home_address", home_address);
     insertQuery.bindValue(":business_address", business_address);
-
 
 
     if (!insertQuery.exec()) {
