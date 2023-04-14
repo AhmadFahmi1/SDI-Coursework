@@ -14,6 +14,7 @@
 #include <crypto++/sha.h>
 #include <crypto++/hex.h>
 #include <crypto++/filters.h>
+#include "ui_manageProfile.h"
 
 manageProfile::manageProfile(QObject *parent)
     : QAbstractItemModel(parent)

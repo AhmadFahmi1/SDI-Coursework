@@ -3,6 +3,8 @@
 
 #include <QAbstractItemModel>
 #include<QWidget>
+#include "ui_manageProfile.h">
+
 
 class manageProfile : public QAbstractItemModel
 {
