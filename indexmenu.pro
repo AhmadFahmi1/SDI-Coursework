@@ -26,7 +26,9 @@ SOURCES += \
     EditProfileDialog.cpp \
     drivers.cpp \
     main.cpp \
-    indexmenu.cpp
+    indexmenu.cpp \
+    orderhistory.cpp \
+    transportationcompany.cpp
 
 HEADERS += \
     AddCargoDialog.h \
@@ -34,7 +36,9 @@ HEADERS += \
     CreateOrderDialog.h \
     EditProfileDialog.h \
     drivers.h \
-    indexmenu.h
+    indexmenu.h \
+    orderhistory.h \
+    transportationcompany.h
 
 FORMS += \
     AddCargoDialog.ui \
@@ -42,7 +46,9 @@ FORMS += \
     CreateOrderDialog.ui \
     EditProfileDialog.ui \
     drivers.ui \
-    indexmenu.ui
+    indexmenu.ui \
+    orderhistory.ui \
+    transportationcompany.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

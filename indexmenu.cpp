@@ -30,21 +30,6 @@ indexmenu::indexmenu(QWidget *parent)
     , ui(new Ui::indexmenu)
 {
     ui->setupUi(this);
-//    QString appDir = QCoreApplication::applicationDirPath();
-//    QString dbPath = appDir + "/indexmenu/signup-db";
-
-
-//    QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE");
-//    db.setDatabaseName(":/signup-db");
-
-//    QString appDir = QCoreApplication::applicationDirPath();
-//    QString writableDbPath = appDir + "/signup-db";
-
-//    // Copy the database file from the resource to a writable location
-//    QFile::copy(":../signup-db", writableDbPath);
-
-//    // Make sure the file is writable
-//    QFile::setPermissions(writableDbPath, QFile::ReadOwner | QFile::WriteOwner);
 
     // Set the database name and open the connection
     QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE");
