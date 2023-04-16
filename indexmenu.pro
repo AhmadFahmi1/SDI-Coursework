@@ -24,11 +24,11 @@ SOURCES += \
     CargoOwnerForm.cpp \
     CommentDialog.cpp \
     CreateOrderDialog.cpp \
+    DriverDetailsDialog.cpp \
     EditProfileDialog.cpp \
-    drivers.cpp \
+    driver.cpp \
     main.cpp \
     indexmenu.cpp \
-    orderhistory.cpp \
     transportationcompany.cpp
 
 HEADERS += \
@@ -36,8 +36,9 @@ HEADERS += \
     CargoOwnerForm.h \
     CommentDialog.h \
     CreateOrderDialog.h \
+    DriverDetailsDialog.h \
     EditProfileDialog.h \
-    drivers.h \
+    driver.h \
     indexmenu.h \
     orderhistory.h \
     transportationcompany.h
@@ -47,8 +48,9 @@ FORMS += \
     CargoOwnerForm.ui \
     CommentDialog.ui \
     CreateOrderDialog.ui \
+    DriverDetailsDialog.ui \
     EditProfileDialog.ui \
-    drivers.ui \
+    driver.ui \
     indexmenu.ui \
     orderhistory.ui \
     transportationcompany.ui

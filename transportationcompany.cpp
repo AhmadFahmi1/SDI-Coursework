@@ -46,6 +46,6 @@ QString TransportationCompany::getDestination() const
 
 void TransportationCompany::on_submitButton_clicked()
 {
-    accept();
+    close();
 }
 

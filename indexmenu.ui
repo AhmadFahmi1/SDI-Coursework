@@ -26,7 +26,7 @@
     <property name="title">
      <string>SignUp</string>
     </property>
-    <widget class="QWidget" name="">
+    <widget class="QWidget" name="layoutWidget">
      <property name="geometry">
       <rect>
        <x>20</x>
@@ -118,7 +118,7 @@
           <item>
            <widget class="QLabel" name="label_2">
             <property name="text">
-             <string>Additional info</string>
+             <string>mobile number</string>
             </property>
            </widget>
           </item>
@@ -191,7 +191,7 @@
     <property name="title">
      <string>Login</string>
     </property>
-    <widget class="QWidget" name="">
+    <widget class="QWidget" name="layoutWidget">
      <property name="geometry">
       <rect>
        <x>10</x>

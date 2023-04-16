@@ -2,6 +2,7 @@
 #define INDEXMENU_H
 
 #include <QMainWindow>
+#include "DriverDetailsDialog.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class indexmenu; }
@@ -19,6 +20,10 @@ public:
 
          QString hashPassword(const QString &password);
 
+//public slots:
+//    void on_driverDetailsDialog_accepted();
+
+
 private slots:
     void on_signUpButton_clicked();
 
@@ -26,6 +31,7 @@ private slots:
 
 private:
     Ui::indexmenu *ui;
+    DriverDetailsDialog *ddg;
 
     bool validatePassword(const QString &password);
 

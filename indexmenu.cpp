@@ -18,8 +18,10 @@
 #include <crypto++/filters.h>
 #include "CargoOwnerForm.h"
 #include <QCoreApplication>
+#include "DriverDetailsDialog.h"
 #include <QSqlDatabase>
 #include <QSqlError>
+#include "driver.h"
 #include <QDir>
 #include <QCoreApplication>
 
@@ -39,6 +41,9 @@ indexmenu::indexmenu(QWidget *parent)
     if (!db.open()) {
         QMessageBox::critical(this, "Error", "Failed to open database");
         return;
+    }else{
+
+        qDebug() << db.tables();
     }
 
     QSqlQuery query;
@@ -56,8 +61,15 @@ indexmenu::indexmenu(QWidget *parent)
                "business_address TEXT,"
                "mobile_number INTEGER,"
                "photograph BLOB,"
-               "Comments TEXT"
+               "Comments TEXT,"
+               "NI Number INTEGER,"
+               "Driving License ID TEXT,"
+               "lorry reg number INTEGER,"
+               "lorry dimension INTEGER,"
+               "weight INTEGER,"
+               "CPC INTEGER"
                ")");
+
 
 
 }
@@ -214,6 +226,15 @@ void indexmenu::on_signUpButton_clicked()
         QMessageBox::critical(this, "Error", "Failed to create user");
         return;
     }
+    if (userType == "Driver") {
+        int userId = insertQuery.lastInsertId().toInt();
+
+        DriverDetailsDialog *ddg = new DriverDetailsDialog(userId, this);
+        ddg->show();
+
+    }
+
+
 
     // Send email verification
     QNetworkAccessManager *manager = new QNetworkAccessManager(this);
@@ -275,7 +296,14 @@ void indexmenu::on_loginButton_clicked()
         CargoOwnerForm *cargoOwnerForm = new CargoOwnerForm(userId);
         cargoOwnerForm->show();
         this->close();
-    } else {
+    }
+    else if(userType == "Driver"){
+
+            Driver *driverr = new Driver(userId);
+            driverr->show();
+            this->close();
+    }
+    else {
         QMessageBox::information(this, "Login successful", "Welcome back, " + query.value("username").toString());
     }
 
@@ -283,4 +311,3 @@ void indexmenu::on_loginButton_clicked()
     ui->emailLineEdit_2->clear();
     ui->passwordLineEdit_2->clear();
 }
-
