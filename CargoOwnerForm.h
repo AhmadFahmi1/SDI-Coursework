@@ -29,6 +29,8 @@ private slots:
 //    void on_commentButton_clicked();
 
 
+    void on_logoutbtn_clicked();
+
 private:
     Ui::CargoOwnerForm *ui;
     QStandardItemModel combinedModel;

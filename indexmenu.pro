@@ -27,6 +27,8 @@ SOURCES += \
     DriverDetailsDialog.cpp \
     EditProfileDialog.cpp \
     driver.cpp \
+    editdriversprofiledialog.cpp \
+    invoice.cpp \
     main.cpp \
     indexmenu.cpp \
     transportationcompany.cpp
@@ -39,7 +41,9 @@ HEADERS += \
     DriverDetailsDialog.h \
     EditProfileDialog.h \
     driver.h \
+    editdriversprofiledialog.h \
     indexmenu.h \
+    invoice.h \
     orderhistory.h \
     transportationcompany.h
 
@@ -51,7 +55,9 @@ FORMS += \
     DriverDetailsDialog.ui \
     EditProfileDialog.ui \
     driver.ui \
+    editdriversprofiledialog.ui \
     indexmenu.ui \
+    invoice.ui \
     orderhistory.ui \
     transportationcompany.ui
 

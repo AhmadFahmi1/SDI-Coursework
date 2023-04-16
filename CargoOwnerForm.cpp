@@ -10,6 +10,7 @@
 #include <QStandardItem>
 #include <QCloseEvent>
 #include <QApplication>
+#include "indexmenu.h"
 #include <QLabel>
 #include "EditProfileDialog.h"
 #include "ui_indexmenu.h"
@@ -203,3 +204,10 @@ void CargoOwnerForm::populateOrderTable()
 
 
 
+
+void CargoOwnerForm::on_logoutbtn_clicked()
+{
+    this->close();
+    indexmenu* indexx = new indexmenu();
+    indexx->show();
+}

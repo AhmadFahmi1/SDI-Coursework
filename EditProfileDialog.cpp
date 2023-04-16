@@ -74,3 +74,4 @@ void EditProfileDialog::onCancelButtonClicked()
     // Close the dialog without saving changes
     reject();
 }
+

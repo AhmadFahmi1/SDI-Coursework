@@ -16,6 +16,7 @@
 #include <crypto++/sha.h>
 #include <crypto++/hex.h>
 #include <crypto++/filters.h>
+#include "transportationcompany.h"
 #include "CargoOwnerForm.h"
 #include <QCoreApplication>
 #include "DriverDetailsDialog.h"
@@ -30,8 +31,12 @@
 indexmenu::indexmenu(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::indexmenu)
+    , m_userId(-1)
+    , m_driverDetailsDialogShown(false)
 {
     ui->setupUi(this);
+
+
 
     // Set the database name and open the connection
     QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE");
@@ -69,6 +74,10 @@ indexmenu::indexmenu(QWidget *parent)
                "weight INTEGER,"
                "CPC INTEGER"
                ")");
+
+    connect(ui->userTypeComboBox, SIGNAL(currentIndexChanged(const QString &)),
+                this, SLOT(on_userTypeComboBox_currentIndexChanged(const QString &)));
+
 
 
 
@@ -138,6 +147,17 @@ bool indexmenu::emailExists(const QString &email) {
 }
 
 
+void indexmenu::on_userTypeComboBox_currentIndexChanged(const QString &text)
+{
+    if (text == "Driver" && !m_driverDetailsDialogShown) {
+        m_driverDetailsDialogShown = true;
+        m_userId = -1; // Set the user ID to an invalid value initially
+        DriverDetailsDialog *ddg = new DriverDetailsDialog(m_userId, this);
+        ddg->show();
+    }
+}
+
+
 void indexmenu::on_signUpButton_clicked()
 {
     QString username = ui->usernameLineEdit->text();
@@ -149,12 +169,8 @@ void indexmenu::on_signUpButton_clicked()
     QString business_address = ui->businessAddressLineEdit->text();
     QString mobile_number = ui->mobileNumberLineEdit->text();
 
-    // Validate phone number
-//    QRegExp phoneRegex("\\+?\\d{1,3}?[-.\\s]?\\(?\\d{1,4}?\\)?[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,9}([-.\\s]?\\d{1,9})?");
-//    if (!phoneRegex.exactMatch(mobile_number)) {
-//        QMessageBox::warning(this, "Invalid phone number", "Please enter a valid phone number.");
-//        return;
-//    }
+
+
 
 
     // Validate email format
@@ -201,6 +217,8 @@ void indexmenu::on_signUpButton_clicked()
         return;
     }
 
+
+
     QString token = QUuid::createUuid().toString().remove('{').remove('}');
     // Insert user data into database
     QSqlQuery insertQuery;
@@ -219,6 +237,9 @@ void indexmenu::on_signUpButton_clicked()
     insertQuery.bindValue(":token", token);
     insertQuery.bindValue(":home_address", home_address);
     insertQuery.bindValue(":business_address", business_address);
+    \
+
+//    m_userId = userId;
 
 
     if (!insertQuery.exec()) {
@@ -226,14 +247,8 @@ void indexmenu::on_signUpButton_clicked()
         QMessageBox::critical(this, "Error", "Failed to create user");
         return;
     }
-    if (userType == "Driver") {
-        int userId = insertQuery.lastInsertId().toInt();
 
-        DriverDetailsDialog *ddg = new DriverDetailsDialog(userId, this);
-        ddg->show();
-
-    }
-
+    int userId = insertQuery.lastInsertId().toInt();
 
 
     // Send email verification
@@ -241,11 +256,7 @@ void indexmenu::on_signUpButton_clicked()
     QNetworkRequest request(QUrl("http://localhost:3000/sendEmailVerification"));
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 
-    // Get the user ID
-    int userId = insertQuery.lastInsertId().toInt();
 
-    // Generate a unique token
-//    QString token = QUuid::createUuid().toString();
 
     // Create a JSON object with the email, user ID, and token
     QJsonObject json;
@@ -303,6 +314,11 @@ void indexmenu::on_loginButton_clicked()
             driverr->show();
             this->close();
     }
+    else if(userType == "Transportation Company"){
+
+            TransportationCompany *company = new TransportationCompany(userId);
+            company->show();
+            this->close();}
     else {
         QMessageBox::information(this, "Login successful", "Welcome back, " + query.value("username").toString());
     }

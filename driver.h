@@ -5,6 +5,7 @@
 #include <QSqlDatabase> // Add this include
 #include <QSqlTableModel>
 #include <QStandardItemModel>
+#include "DriverDetailsDialog.h"
 #include <QSortFilterProxyModel>
 #include <QCheckBox>
 
@@ -26,6 +27,11 @@ public:
 private slots:
     void on_acceptButton_clicked();
     void on_rejectButton_clicked();
+//    void on_userTypeComboBox_currentIndexChanged(const QString &text); // Add this line
+
+    void on_logoutButton_clicked();
+
+    void on_EditProfileButton_clicked();
 
 private:
     Ui::Driver *ui;
@@ -33,6 +39,7 @@ private:
     QList<QCheckBox*> checkboxList;
     QStandardItemModel *checkboxModel;
     QSortFilterProxyModel *proxyModel;
+    QString driverUsername;
     void updateCheckboxes();
 };
 

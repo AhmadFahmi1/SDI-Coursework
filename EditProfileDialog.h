@@ -24,6 +24,8 @@ private slots:
 //signals:
 //    void profileUpdated();
 
+//    void on_saveButton_clicked();
+
 private:
     Ui::EditProfileDialog *ui;
     int userId;

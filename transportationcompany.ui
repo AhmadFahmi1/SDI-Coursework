@@ -1,137 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>TransportationCompany</class>
- <widget class="QWidget" name="TransportationCompany">
+ <widget class="QDialog" name="TransportationCompany">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>474</width>
-    <height>324</height>
+    <width>869</width>
+    <height>642</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>Dialog</string>
   </property>
   <widget class="QLabel" name="label">
    <property name="geometry">
     <rect>
-     <x>170</x>
-     <y>20</y>
-     <width>161</width>
-     <height>31</height>
+     <x>290</x>
+     <y>10</y>
+     <width>281</width>
+     <height>51</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>19</pointsize>
+    </font>
    </property>
    <property name="text">
-    <string>Trasportation Company</string>
+    <string>Transportation Company</string>
    </property>
   </widget>
-  <widget class="QLabel" name="label_3">
+  <widget class="QTableView" name="currentordertableview">
    <property name="geometry">
     <rect>
-     <x>90</x>
-     <y>120</y>
-     <width>121</width>
-     <height>25</height>
+     <x>10</x>
+     <y>100</y>
+     <width>841</width>
+     <height>411</height>
     </rect>
-   </property>
-   <property name="text">
-    <string>Customer Number</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="orderlNumberLine">
-   <property name="geometry">
-    <rect>
-     <x>230</x>
-     <y>90</y>
-     <width>131</width>
-     <height>21</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="CustomerNumberLine">
-   <property name="geometry">
-    <rect>
-     <x>230</x>
-     <y>120</y>
-     <width>131</width>
-     <height>21</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="DestinationLine">
-   <property name="geometry">
-    <rect>
-     <x>230</x>
-     <y>150</y>
-     <width>131</width>
-     <height>21</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLabel" name="label_4">
-   <property name="geometry">
-    <rect>
-     <x>90</x>
-     <y>89</y>
-     <width>131</width>
-     <height>21</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Order Number</string>
    </property>
   </widget>
   <widget class="QLabel" name="label_2">
    <property name="geometry">
     <rect>
-     <x>90</x>
-     <y>150</y>
-     <width>81</width>
-     <height>21</height>
+     <x>400</x>
+     <y>80</y>
+     <width>67</width>
+     <height>17</height>
     </rect>
    </property>
    <property name="text">
-    <string>Destination</string>
+    <string>order</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="submitButton">
+  <widget class="QPushButton" name="invoicebtn">
    <property name="geometry">
     <rect>
-     <x>360</x>
-     <y>190</y>
-     <width>83</width>
+     <x>30</x>
+     <y>30</y>
+     <width>89</width>
      <height>25</height>
     </rect>
    </property>
    <property name="text">
-    <string>Submit</string>
+    <string>invoice</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="pushButton_2">
+  <widget class="QPushButton" name="assigndriverbutton">
    <property name="geometry">
     <rect>
-     <x>10</x>
-     <y>230</y>
-     <width>101</width>
-     <height>31</height>
+     <x>241</x>
+     <y>551</y>
+     <width>98</width>
+     <height>25</height>
     </rect>
    </property>
    <property name="text">
-    <string>Order History</string>
+    <string>Assign Driver</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="pushButton_3">
+  <widget class="QPushButton" name="logoutbutton">
    <property name="geometry">
     <rect>
-     <x>10</x>
-     <y>274</y>
-     <width>181</width>
-     <height>31</height>
+     <x>345</x>
+     <y>551</y>
+     <width>80</width>
+     <height>25</height>
     </rect>
    </property>
    <property name="text">
-    <string>Commission Calculate</string>
+    <string>logout</string>
    </property>
   </widget>
  </widget>

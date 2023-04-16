@@ -1,7 +1,7 @@
-
 #include "DriverDetailsDialog.h"
 #include "ui_DriverDetailsDialog.h"
 #include <QSqlQuery>
+#include <QSqlError>
 #include <QMessageBox>
 
 DriverDetailsDialog::DriverDetailsDialog(int userId, QWidget *parent) :
@@ -29,10 +29,10 @@ void DriverDetailsDialog::on_submitButton_clicked()
 
     QSqlQuery query;
     query.prepare("UPDATE users SET "
-                  "NI Number = :niNumber, "
-                  "Driving License ID = :drivingLicenseId, "
-                  "lorry reg number = :lorryRegNumber, "
-                  "lorry dimension = :lorryDimension, "
+                  "\"NI Number\" = :niNumber, "
+                  "\"Driving License ID\" = :drivingLicenseId, "
+                  "\"lorry reg number\" = :lorryRegNumber, "
+                  "\"lorry dimension\" = :lorryDimension, "
                   "weight = :weight, "
                   "CPC = :cpc "
                   "WHERE id = :userId");
